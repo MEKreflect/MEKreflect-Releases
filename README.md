@@ -59,7 +59,7 @@ After copying `MEKProof.app` to `/Applications`, verify its bundle signature wit
 
 ```sh
 codesign --verify --deep --strict --verbose=2 \
-  -R 'anchor apple generic and certificate leaf[subject.OU] = "UQBGWBWKAD"' \
+  -R '=anchor apple generic and certificate leaf[subject.OU] = "UQBGWBWKAD"' \
   /Applications/MEKProof.app
 ```
 
@@ -71,7 +71,7 @@ Unpack the archive and enforce cryptographic Team Identifier pinning (`TeamIdent
 mkdir -p mek-cli-v1.0.0
 unzip -q mek-cli-darwin-arm64.zip -d mek-cli-v1.0.0
 codesign --verify --strict --verbose=2 \
-  -R 'anchor apple generic and certificate leaf[subject.OU] = "UQBGWBWKAD"' \
+  -R '=anchor apple generic and certificate leaf[subject.OU] = "UQBGWBWKAD"' \
   ./mek-cli-v1.0.0/cli/mek-mcp-proxy \
   ./mek-cli-v1.0.0/cli/mekshield-gatewayd \
   ./mek-cli-v1.0.0/cli/mek-attest-verify
