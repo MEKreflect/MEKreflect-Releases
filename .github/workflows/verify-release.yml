@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+  pull_request:
   workflow_dispatch:
 
 permissions:
@@ -20,8 +21,10 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
-      - name: Verify v1.0.0 allowlisted asset inventory
+      - name: Verify v1.0.0 release asset inventory
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -40,7 +43,7 @@ jobs:
             printf '%s\n' "${actual}" >&2
             exit 1
           fi
-          echo "Allowlisted v1.0.0 release assets verified (3/3)."
+          echo "Expected v1.0.0 release assets verified (3/3)."
 
       - name: Download v1.0.0 release assets and verify SHA256SUMS.txt
         run: |
